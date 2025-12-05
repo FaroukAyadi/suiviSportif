@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Liste des exercices</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+  <div class="container py-5">
+
+    <h2 class="mb-4"> Gestion des exercices</h2>
+
+    <div class="card p-3 mb-4 shadow-sm">
+      <form method="GET" action="/admin/exercices/search">
+        <div class="row g-3">
+          <div class="col-md-3">
+            <input name="titre" class="form-control" placeholder="Titre">
+          </div>
+
+          <div class="col-md-3">
+            <select name="groupeMusculaire" class="form-select">
+              <option value="">Groupe musculaire</option>
+              <option value="dos">Dos</option>
+              <option value="pectoraux">Pectoraux</option>
+              <option value="jambes">Jambes</option>
+              <option value="biceps">Biceps</option>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+            <select name="difficulte" class="form-select">
+              <option value="">Difficulté</option>
+              <option value="débutant">Débutant</option>
+              <option value="intermédiaire">Intermédiaire</option>
+              <option value="avancé">Avancé</option>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+            <button class="btn btn-primary w-100">Rechercher</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <a href="/admin/exercices/create" class="btn btn-success mb-3"> Ajouter un exercice</a>
+
+    <div class="card shadow-sm">
+      <table class="table table-bordered table-hover mb-0">
+        <thead class="table-dark">
+          <tr>
+            <th>Titre</th>
+            <th>Groupe</th>
+            <th>Difficulté</th>
+            <th>Équipement</th>
+            <th style="width: 180px;">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% if (exercices.length === 0) { %>
+            <tr>
+              <td colspan="5" class="text-center py-3">Aucun exercice trouvé.</td>
+            </tr>
+          <% } %>
+
+          <% exercices.forEach(exercice => { %>
+          <tr>
+            <td><%= exercice.titre %></td>
+            <td><%= exercice.groupeMusculaire %></td>
+            <td><%= exercice.difficulte %></td>
+            <td><%= exercice.equipement %></td>
+
+            <td>
+              <a href="/admin/exercices/<%= exercice._id %>/edit" class="btn btn-warning btn-sm">Modifier</a>
+
+              <a href="/admin/exercices/<%= exercice._id %>/delete"
+                class="btn btn-danger btn-sm"
+                onclick="return confirm('Supprimer cet exercice ?')">
+                Supprimer
+              </a>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+</body>
+</html>

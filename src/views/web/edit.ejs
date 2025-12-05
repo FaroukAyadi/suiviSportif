@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Modifier un exercice</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+  <div class="container py-5">
+    <div class="card shadow p-4 mx-auto" style="max-width: 700px;">
+      
+      <h2 class="text-center mb-4">Modifier un exercice</h2>
+
+      <form method="POST" action="/admin/exercices/<%= exercice._id %>/edit">
+
+        <div class="mb-3">
+          <label class="form-label">Titre</label>
+          <input type="text" name="titre" class="form-control" value="<%= exercice.titre %>" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Description</label>
+          <textarea name="description" class="form-control"><%= exercice.description %></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Groupe musculaire</label>
+          <select name="groupeMusculaire" class="form-select">
+            <% ["pectoraux","dos","jambes","biceps","triceps","épaules","abdominaux","fessiers","avant-bras","cardio"].forEach(item => { %>
+              <option value="<%= item %>" <%= exercice.groupeMusculaire === item ? "selected" : "" %>><%= item %></option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Équipement</label>
+          <select name="equipement" class="form-select">
+            <% ["aucun","haltères","barre","machine","élastique","poids du corps"].forEach(item => { %>
+              <option value="<%= item %>" <%= exercice.equipement === item ? "selected" : "" %>><%= item %></option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Type d'exercice</label>
+          <select name="typeExercice" class="form-select">
+            <% ["musculation","cardio","HIIT","étirement"].forEach(item => { %>
+              <option value="<%= item %>" <%= exercice.typeExercice === item ? "selected" : "" %>><%= item %></option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Difficulté</label>
+          <select name="difficulte" class="form-select">
+            <% ["débutant","intermédiaire","avancé"].forEach(item => { %>
+              <option value="<%= item %>" <%= exercice.difficulte === item ? "selected" : "" %>><%= item %></option>
+            <% }) %>
+          </select>
+        </div>
+
+        <hr class="my-4">
+
+        <h5>Charges recommandées</h5>
+
+        <div class="mb-3">
+          <label class="form-label">Débutant (kg)</label>
+          <input type="number" name="charges[debutant]" class="form-control" value="<%= exercice.charges?.debutant %>" min="0">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Intermédiaire (kg)</label>
+          <input type="number" name="charges[intermediaire]" class="form-control" value="<%= exercice.charges?.intermediaire %>" min="0">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Avancé (kg)</label>
+          <input type="number" name="charges[avance]" class="form-control" value="<%= exercice.charges?.avance %>" min="0">
+        </div>
+
+        <hr class="my-4">
+
+        <div class="d-flex gap-2">
+          <button class="btn btn-primary w-50">Enregistrer</button>
+          <a href="/admin/exercices" class="btn btn-secondary w-50">Annuler</a>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+</body>
+</html>
